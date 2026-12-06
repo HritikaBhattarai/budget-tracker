@@ -1,1 +1,12 @@
 @import "tailwindcss";
+/* Makes element sizing consistent throughout the page. */
+* {
+  box-sizing: border-box;
+}
+
+/* Basic styling for the whole page. */
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Arial, sans-serif;
+}
