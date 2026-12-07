@@ -1,12 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 /* Makes element sizing consistent throughout the page. */
-* {
-  box-sizing: border-box;
+
+@theme {
+  /* Brand color */
+  --color-primary: #003B1B;
+  --color-primary-container: #14532D;
+  --color-secondary: #006A61;
+  --color-accent: #0D9488;
+
+
+  /*Backgrounds*/
+  --color-background: #F7FAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-low: F1F4F2;
+
+  /* Text */
+  --color-text-primary: #181C1C;
+  --color-text-secondary: #404941;
+
+  /* border and status */
+  --color-border: #C0C9BE;
+  --color-success: #15803D;
+  --color-warnings: #B45309;
+  --color-error : #BA1A1A;
+
+  
+  /* typography */
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
 }
 
-/* Basic styling for the whole page. */
 body {
   margin: 0;
   min-width: 320px;
-  font-family: Arial, sans-serif;
+  background-color: #F7FAF8;
+  color: #181C1C;
+  font-family: Instrument, sans-serif;
 }
+
+
