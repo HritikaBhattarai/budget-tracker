@@ -1,26 +1,49 @@
+
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Features from "./components/Features";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Dashboard from "./pages/Dashboard";
+
+// Our existing landing page
+function LandingPage() {
+  return (
+    <div className="min-h-screen bg-[#F1F3F1]">
+      <div className="mx-auto overflow-hidden bg-background">
+        <Navbar />
+        <Hero />
+        <Features />
+        <Footer />
+      </div>
+    </div>
+  );
+}
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#F1F3F1]">
-      <div className="mx-auto overflow-hidden bg-[#F7FAF8]">
+    <BrowserRouter>
+      <Routes>
+        {/* Landing page */}
+        <Route path="/" element={<LandingPage />} />
 
-        <Navbar />
+        {/* Login page */}
+        <Route path="/login" element={<Login />} />
 
-        <Hero />
+        {/* Signup page */}
+        <Route path="/signup" element={<Signup />} />
 
-        <Features />
+        {/* Dashboard page */}
+        <Route path="/dashboard" element={<Dashboard />} />
 
-        <Footer />
-
-      
-
-      </div>
-    </div>
+        {/* Redirect unknown URLs to the landing page */}
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

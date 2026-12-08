@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import Button from "./Button";
 import {
   ArrowRight,
@@ -5,6 +6,8 @@ import {
 } from "lucide-react";
 
 function Hero() {
+  const navigate = useNavigate();
+
   return (
     <section className="grid grid-cols-1 gap-6 px-8 py-10 md:grid-cols-12">
 
@@ -29,13 +32,13 @@ function Hero() {
             variant="primary"
             icon= {<ArrowRight size={18}/>}
             className= "flex items-center gap-2" 
-            
+            onClick={() => navigate("/dashboard")}
          />
 
           <Button
            label= "View expense tracker"
            variant="outline"
-          //  className= "flex items-center gap-2"
+           onClick={() => navigate("/dashboard")}
           />
 
         </div>

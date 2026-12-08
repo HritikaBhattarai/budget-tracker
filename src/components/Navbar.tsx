@@ -1,13 +1,16 @@
+import { Link, useNavigate } from "react-router-dom";
 import Button from "./Button";
 import leafLogo from "../assets/leaf.png";
 
 // Navigation bar displayed at the top of the landing page.
 function Navbar() {
+  const navigate = useNavigate();
+
   return (
     <nav className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3.5 md:px-8">
 
       {/* LeafLedger logo and application name */}
-      <a href="/" className="flex shrink-0 items-center gap-2 p-1">
+      <Link to="/" className="flex shrink-0 items-center gap-2 p-1">
 
         <img
           src={leafLogo}
@@ -19,7 +22,7 @@ function Navbar() {
           LeafLedger
         </span>
 
-      </a>
+      </Link>
 
       {/* Main navigation links */}
       <div className="hidden flex-wrap items-center gap-4 text-xs text-text-secondary md:flex lg:gap-6 lg:text-sm">
@@ -48,11 +51,13 @@ function Navbar() {
         <Button 
         label="Login"
         variant= "outline"
+        onClick={() => navigate("/login")}
         />
 
         <Button 
         label="Open dashboard"
         variant= "primary"
+        onClick={() => navigate("/dashboard")}
         />
       </div>
 
