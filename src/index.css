@@ -13,7 +13,7 @@
   /*Backgrounds*/
   --color-background: #F7FAF8;
   --color-surface: #FFFFFF;
-  --color-surface-low: F1F4F2;
+  --color-surface-low: #F1F4F2;
 
   /* Text */
   --color-text-primary: #181C1C;
@@ -37,7 +37,7 @@ body {
   min-width: 320px;
   background-color: #F7FAF8;
   color: #181C1C;
-  font-family: Instrument, sans-serif;
+  font-family: var(--font-body);
 }
 
-
+ 
