@@ -13,60 +13,76 @@ import {
   Download,
   LogOut,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Button from "../components/Button";
 import Leaf from "../assets/leaf.png";
 
-// Sidebar navigation items
+// Sidebar navigation
 const navItems = [
-  { label: "Dashboard", icon: LayoutDashboard },
-  { label: "Transactions", icon: ArrowLeftRight },
-  { label: "Budget planner", icon: Target },
-  { label: "Cashflow & savings", icon: PiggyBank },
-  { label: "Recurring bills", icon: Receipt },
+  { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
+  { name: "Transactions", path: "/transactions", icon: ArrowLeftRight },
+  { name: "Budget planner", path: "/budget", icon: Target },
+  { name: "Cashflow & savings", path: "/cashflow", icon: PiggyBank },
+  { name: "Recurring bills", path: "/recurring-bills", icon: Receipt },
 ];
 
+// Transaction type
+type Transaction = {
+  title: string;
+  category: string;
+  amount: number;
+  type: "income" | "expense";
+};
+
+// Starting transaction list is empty
+const transactions: Transaction[] = [];
+
 function Dashboard() {
-  // December 2026 is the starting month
+  // Selected month
   const [currentDate, setCurrentDate] = useState(new Date(2026, 11, 1));
 
-  // Change to the previous month
+  // Change to previous month
   const goPrev = () => {
     setCurrentDate(
       new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1)
     );
   };
 
-  // Change to the next month
+  // Change to next month
   const goNext = () => {
     setCurrentDate(
       new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1)
     );
   };
 
-  // Display the selected month and year
+  // Display selected month
   const monthName = currentDate.toLocaleDateString("en-US", {
     month: "short",
     year: "numeric",
   });
 
-  // Summary card details
+  // Calculate income and expenses
+  const income = transactions
+    .filter((item) => item.type === "income")
+    .reduce((total, item) => total + item.amount, 0);
+
+  const expenses = transactions
+    .filter((item) => item.type === "expense")
+    .reduce((total, item) => total + item.amount, 0);
+
+  // Budget will be connected to the Budget Planner later
+  const monthlyBudget = 0;
+
+  const moneyLeft = monthlyBudget - expenses;
+
+  // Check whether transactions exist
+  const hasData = transactions.length > 0;
+
+  // Summary cards
   const summaryCards = [
-    {
-      title: "Monthly income",
-      amount: "$0.00",
-      icon: Wallet,
-    },
-    {
-      title: "Total expenses",
-      amount: "$0.00",
-      icon: Receipt,
-    },
-    {
-      title: "Saving pots",
-      amount: "$0.00",
-      icon: PiggyBank,
-    },
+    { title: "Monthly income", amount: income, icon: Wallet },
+    { title: "Total expenses", amount: expenses, icon: Receipt },
+    { title: "Saving pots", amount: 0, icon: PiggyBank },
   ];
 
   return (
@@ -78,12 +94,13 @@ function Dashboard() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 px-5 py-5">
           <img src={Leaf} alt="LeafLedger logo" className="h-8 w-8" />
+
           <span className="font-display text-lg font-bold text-primary">
             LeafLedger
           </span>
         </Link>
 
-        {/* Add transaction button */}
+        {/* Add transaction */}
         <div className="px-4 pb-4">
           <Button
             label="Add transaction"
@@ -93,29 +110,31 @@ function Dashboard() {
           />
         </div>
 
-        {/* Navigation links */}
-        <nav className="flex flex-1 flex-row gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible">
-          {navItems.map((item, index) => {
+        {/* Navigation */}
+        <nav className="flex flex-1 gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible">
+          {navItems.map((item) => {
             const Icon = item.icon;
 
             return (
-              <a
-                key={item.label}
-                href="#"
-                className={`flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm ${
-                  index === 0
-                    ? "border border-primary bg-primary/10 font-medium text-primary"
-                    : "text-text-secondary hover:bg-surface-low"
-                }`}
+              <NavLink
+                key={item.name}
+                to={item.path}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm ${
+                    isActive
+                      ? "border border-primary bg-primary/10 font-medium text-primary"
+                      : "text-text-secondary hover:bg-surface-low"
+                  }`
+                }
               >
                 <Icon size={17} />
-                {item.label}
-              </a>
+                {item.name}
+              </NavLink>
             );
           })}
         </nav>
 
-        {/* User information at the bottom */}
+        {/* User information */}
         <div className="hidden border-t border-border p-4 md:block">
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-low text-xs">
@@ -126,6 +145,7 @@ function Dashboard() {
               <p className="text-sm font-medium text-text-primary">
                 New user
               </p>
+
               <p className="text-xs text-text-secondary">
                 Personal budget
               </p>
@@ -142,10 +162,10 @@ function Dashboard() {
         </div>
       </aside>
 
-      {/* Main dashboard content */}
+      {/* Dashboard content */}
       <main className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-7">
 
-        {/* Dashboard heading */}
+        {/* Heading and month selection */}
         <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
           <div>
@@ -158,9 +178,9 @@ function Dashboard() {
             </p>
           </div>
 
-          {/* Month navigation and export */}
           <div className="flex flex-wrap items-center gap-2">
 
+            {/* Month navigation */}
             <div className="flex items-center rounded-lg border border-border bg-surface">
               <button
                 type="button"
@@ -194,10 +214,10 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Money left to spend card */}
-        <div className="mb-3 rounded-xl border border-border bg-surface p-5">
+        {/* Money left to spend */}
+        <div className="mb-4 rounded-xl border border-border bg-surface p-5">
 
-          <div className="mb-3 flex items-center justify-between">
+          <div className="flex items-center justify-between">
             <p className="text-sm text-text-secondary">
               Left to spend in {currentDate.toLocaleDateString("en-US", {
                 month: "long",
@@ -205,17 +225,27 @@ function Dashboard() {
             </p>
 
             <span className="rounded-full bg-surface-low px-3 py-1 text-xs text-text-secondary">
-              No budget set
+              {monthlyBudget > 0 ? "Budget set" : "No budget set"}
             </span>
           </div>
 
-          <h2 className="mb-4 font-display text-3xl font-bold text-text-primary">
-            $0.00
+          <h2 className="mb-4 mt-2 font-display text-3xl font-bold text-text-primary">
+            ${moneyLeft.toFixed(2)}
           </h2>
 
-          {/* Budget progress bar */}
-          <div className="h-2 w-full rounded-full bg-surface-low" />
-          
+          {/* Budget progress */}
+          <div className="h-2 w-full rounded-full bg-surface-low">
+            <div
+              className="h-2 rounded-full bg-primary"
+              style={{
+                width:
+                  monthlyBudget > 0
+                    ? `${Math.min((expenses / monthlyBudget) * 100, 100)}%`
+                    : "0%",
+              }}
+            />
+          </div>
+
           {/* Summary cards */}
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {summaryCards.map((card) => {
@@ -232,7 +262,7 @@ function Dashboard() {
                     </p>
 
                     <p className="mt-1 font-display font-semibold text-text-primary">
-                      {card.amount}
+                      ${card.amount.toFixed(2)}
                     </p>
                   </div>
 
@@ -243,40 +273,80 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Empty dashboard message */}
-        <div className="flex min-h-72 flex-col items-center justify-center rounded-xl border border-border bg-surface px-5 py-10 text-center">
+        {/* Empty state */}
+        {!hasData && (
+          <div className="flex min-h-72 flex-col items-center justify-center rounded-xl border border-border bg-surface px-5 py-10 text-center">
 
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-surface-low text-primary">
-            <Receipt size={22} />
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-surface-low text-primary">
+              <Receipt size={22} />
+            </div>
+
+            <h2 className="font-display text-lg font-semibold text-text-primary">
+              Your {currentDate.toLocaleDateString("en-US", {
+                month: "long",
+              })} ledger is empty
+            </h2>
+
+            <p className="mt-2 max-w-md text-sm text-text-secondary">
+              Start by logging your monthly income or first expense, or create
+              your first budget category.
+            </p>
+
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              <Button
+                label="Log first transaction"
+                variant="primary"
+                className="text-xs"
+              />
+
+              <Button
+                label="Create a budget"
+                variant="outline"
+                className="text-xs"
+              />
+            </div>
           </div>
+        )}
 
-          <h2 className="font-display text-lg font-semibold text-text-primary">
-            Your {currentDate.toLocaleDateString("en-US", {
-              month: "long",
-            })} ledger is empty
-          </h2>
+        {/* Data state */}
+        {hasData && (
+          <div className="rounded-xl border border-border bg-surface p-5">
 
-          <p className="mt-2 max-w-md text-sm text-text-secondary">
-            Start by logging your monthly income or first expense, or create
-            your first budget category.
-          </p>
+            <h2 className="mb-4 font-display text-lg font-semibold text-text-primary">
+              Recent transactions
+            </h2>
 
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <Button
-              label="Log first transaction"
-              variant="primary"
-              onClick={() => {}}
-              className="text-xs"
-            />
+            <div className="space-y-4">
+              {transactions.map((item, index) => (
+                <div
+                  key={index}
+                  className="flex items-center justify-between border-b border-border pb-3"
+                >
+                  <div>
+                    <p className="text-sm font-medium text-text-primary">
+                      {item.title}
+                    </p>
 
-            <Button
-              label="Create a budget"
-              variant="outline"
-              onClick={() => {}}
-              className="text-xs"
-            />
+                    <p className="text-xs text-text-secondary">
+                      {item.category}
+                    </p>
+                  </div>
+
+                  <p
+                    className={`text-sm font-semibold ${
+                      item.type === "income"
+                        ? "text-success"
+                        : "text-error"
+                    }`}
+                  >
+                    {item.type === "income" ? "+" : "-"}$
+                    {item.amount.toFixed(2)}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </main>
     </div>
   );

@@ -9,6 +9,7 @@ import Hero from "./components/Hero";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
+import Transactions from "./pages/Transactions";
 
 // Our existing landing page
 function LandingPage() {
@@ -42,6 +43,9 @@ function App() {
 
         {/* Redirect unknown URLs to the landing page */}
         <Route path="*" element={<Navigate to="/" />} />
+
+        {/* to transaction page */}
+        <Route path="/transactions" element={<Transactions />} />
       </Routes>
     </BrowserRouter>
   );
