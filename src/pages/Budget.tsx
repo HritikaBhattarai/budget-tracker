@@ -1,0 +1,36 @@
+
+import { CircleFadingPlus } from "lucide-react";
+import Topbar from "../components/Topbar";
+import Button from "../components/Button";
+
+const BudgetPage = () => {
+  return (
+    <div>
+      <Topbar
+        title="Budget category planner"
+        subtitle="0 spending envelopes created"
+      />
+
+      <section className="p-6">
+        <div className="bg-white rounded-2xl border border-border p-12 flex flex-col items-center justify-center gap-4">
+          <div className="bg-surface-low p-3 rounded-full">
+            <CircleFadingPlus color="#14532D" />
+          </div>
+
+          <h3 className="font-display text-2xl">
+            No budget categories yet
+          </h3>
+
+          <p className="text-sm max-w-md text-center text-text-secondary/70">
+            Create monthly spending envelopes like Groceries, Housing, or Dining
+            to track how much you have left.
+          </p>
+
+          <Button label="Create first budget" />
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default BudgetPage;

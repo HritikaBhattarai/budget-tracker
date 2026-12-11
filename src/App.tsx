@@ -1,51 +1,34 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import DashboardLayout from "./components/DashboardLayout";
 
-import Navbar from "./components/Navbar";
-import Features from "./components/Features";
-import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-
+import LandingPage from "./pages/LandingPage";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import Dashboard from "./pages/Dashboard";
-import Transactions from "./pages/Transactions";
 
-// Our existing landing page
-function LandingPage() {
-  return (
-    <div className="min-h-screen bg-[#F1F3F1]">
-      <div className="mx-auto overflow-hidden bg-background">
-        <Navbar />
-        <Hero />
-        <Features />
-        <Footer />
-      </div>
-    </div>
-  );
-}
+import DashboardPage from "./pages/Dashboard";
+import TransactionsPage from "./pages/Transactions";
+import BudgetPage from "./pages/Budget";
+import CashflowPage from "./pages/Cashflow";
+import RecurringBillsPage from "./pages/RecurringBills";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Landing page */}
+        {/* Landing and authentication pages */}
         <Route path="/" element={<LandingPage />} />
-
-        {/* Login page */}
         <Route path="/login" element={<Login />} />
-
-        {/* Signup page */}
         <Route path="/signup" element={<Signup />} />
 
-        {/* Dashboard page */}
-        <Route path="/dashboard" element={<Dashboard />} />
-
-        {/* Redirect unknown URLs to the landing page */}
-        <Route path="*" element={<Navigate to="/" />} />
-
-        {/* to transaction page */}
-        <Route path="/transactions" element={<Transactions />} />
+        {/* Shared dashboard layout */}
+        <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="transactions" element={<TransactionsPage />} />
+          <Route path="budget" element={<BudgetPage />} />
+          <Route path="cashflow" element={<CashflowPage />} />
+          <Route path="recurring-bills" element={<RecurringBillsPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
