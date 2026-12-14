@@ -1,35 +1,19 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter } from "react-router-dom";
 
-import DashboardLayout from "./components/DashboardLayout";
+// import auth provider
+import { AuthProvider } from "./context/AuthContext";
 
-import LandingPage from "./pages/LandingPage";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
+// import application routes
+import AppRoutes from "./routes/AppRoutes";
 
-import DashboardPage from "./pages/Dashboard";
-import TransactionsPage from "./pages/Transactions";
-import BudgetPage from "./pages/Budget";
-import CashflowPage from "./pages/Cashflow";
-import RecurringBillsPage from "./pages/RecurringBills";
-
-function App() {
+function App(){
   return (
     <BrowserRouter>
-      <Routes>
-        {/* Landing and authentication pages */}
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+    <AuthProvider>{/* make auth available throughout the application */}
 
-        {/* Shared dashboard layout */}
-        <Route path="/dashboard" element={<DashboardLayout />}>
-          <Route index element={<DashboardPage />} />
-          <Route path="transactions" element={<TransactionsPage />} />
-          <Route path="budget" element={<BudgetPage />} />
-          <Route path="cashflow" element={<CashflowPage />} />
-          <Route path="recurring-bills" element={<RecurringBillsPage />} />
-        </Route>
-      </Routes>
+      <AppRoutes/>{/* display all application routes */}
+
+    </AuthProvider>
     </BrowserRouter>
   );
 }
