@@ -1,15 +1,9 @@
 
-import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
-import Button from "../components/Button";
+import { Link } from "react-router-dom";
+import LoginForm from "../components/auth/LoginForm";
 import Leaf from "../assets/leaf.png";
 
 function Login() {
-  const navigate = useNavigate();
-  // To show or hide the password
-  const [showPassword, setShowPassword] = useState(false);
-
   return (
     <div className="min-h-screen bg-background px-4 py-10">
 
@@ -22,10 +16,10 @@ function Login() {
         </h1>
       </Link>
 
-      {/* Login and signup card */}
+      {/* Login card */}
       <div className="mx-auto max-w-md rounded-2xl border border-border bg-white p-7">
 
-        {/* Tabs */}
+        {/* Login and signup tabs */}
         <div className="mb-6 flex rounded-xl bg-surface-low p-1">
           <Link
             to="/login"
@@ -51,61 +45,8 @@ function Login() {
           Sign in to manage your monthly budget and saving pots.
         </p>
 
-        {/* Login form */}
-        <form
-          className="space-y-4"
-          onSubmit={(event) => {
-            event.preventDefault();
-            navigate("/dashboard");
-          }}
-        >
-
-          {/* Email address */}
-          <div>
-            <label className="mb-1 block text-sm">
-              Email address
-            </label>
-
-            <input
-              type="email"
-              placeholder="alex@example.com"
-              className="w-full rounded-xl border border-border px-3 py-3 outline-none focus:border-primary"
-            />
-          </div>
-
-          {/* Password */}
-          <div>
-            <label className="mb-1 block text-sm">
-              Password
-            </label>
-
-            <div className="flex items-center rounded-xl border border-border px-3 focus-within:border-primary">
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                className="w-full py-3 outline-none"
-              />
-
-              {/* Show or hide password */}
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="text-text-secondary"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-          </div>
-
-          {/* Login button */}
-          <Button
-            label="Log in"
-            variant="primary"
-            type="submit"
-            className="w-full py-3"
-          />
-
-        </form>
+        {/* Firebase login form */}
+        <LoginForm />
       </div>
     </div>
   );
